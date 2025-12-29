@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Wishes | A Beautiful Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            background-color: #0a0a1a;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Falling Hearts Background */
+        #hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            top: -50px;
+            color: rgba(255, 182, 193, 0.7);
+            font-size: 20px;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-top: 30px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: #ffd1dc;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .main-title:after {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffb6c1, transparent);
+            bottom: -10px;
+            left: 10%;
+        }
+        
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: #f8e9ff;
+            font-weight: 300;
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .couple-names {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: #fff;
+            margin: 30px 0;
+            font-weight: 600;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .couple-names span {
+            color: #ffd1dc;
+        }
+        
+        /* Wedding Events Section */
+        .events-section {
+            margin: 80px 0;
+            animation: fadeInUp 1.5s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #ffd1dc;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffb6c1, transparent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .events-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .event-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .event-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .event-content {
+            padding: 25px;
+        }
+        
+        .event-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: #ffd1dc;
+            margin-bottom: 15px;
+        }
+        
+        .event-date {
+            font-size: 1.1rem;
+            color: #b8b8ff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .event-date i {
+            color: #ffb6c1;
+        }
+        
+        .event-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #e0e0ff;
+        }
+        
+        /* Wishes Section */
+        .wishes-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 80px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .wishes-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .wishes-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: #ffd1dc;
+            margin-bottom: 30px;
+        }
+        
+        .wishes-text {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: #f0f0ff;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            color: #ffd1dc;
+            font-weight: 500;
+        }
+        
+        /* Photo Gallery */
+        .gallery-section {
+            margin: 80px 0;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-event {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #ffd1dc;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ffd1dc;
+            margin-bottom: 20px;
+        }
+        
+        .footer-text {
+            font-size: 1.1rem;
+            color: #b8b8ff;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Decorative Elements */
+        .decorative-border {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ffb6c1, transparent);
+            margin: 50px auto;
+            width: 70%;
+        }
+        
+        .floral-divider {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 2rem;
+            color: #ffb6c1;
+            letter-spacing: 15px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .main-title {
+                font-size: 4rem;
+            }
+            
+            .couple-names {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .wishes-section {
+                padding: 40px 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .couple-names {
+                font-size: 2.2rem;
+            }
+            
+            .events-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .wishes-title {
+                font-size: 2.2rem;
+            }
+            
+            .wishes-text {
+                font-size: 1.1rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .signature {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .main-title {
+                font-size: 2.8rem;
+            }
+            
+            .header {
+                margin-bottom: 40px;
+            }
+            
+            .event-card {
+                margin: 0 10px;
+            }
+            
+            .wishes-section {
+                padding: 30px 20px;
+                margin: 50px 0;
+            }
+            
+            .gallery-item {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling Hearts Background -->
+    <div id="hearts-bg"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">Congratulations</h1>
+            <div class="subtitle">On Your Beautiful Wedding Journey</div>
+            <div class="couple-names"><span id="groom-name">Mian Usama </span> <span id="bride-name"></span></div>
+            <div class="decorative-border"></div>
+        </header>
+        
+        <!-- Wedding Events Section -->
+        <section class="events-section">
+            <h2 class="section-title">The Wedding Festivities</h2>
+            
+            <div class="events-container">
+                <!-- Mehndi Event -->
+                <div class="event-card">
+                    <img src="images/Mehndi.jpeg" alt="Mehndi Ceremony" class="event-img">
+                    <div class="event-content">
+                        <h3 class="event-title">Mehndi Day</h3>
+                        <div class="event-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span id="mehndi-date">November 29, 2025</span>
+                        </div>
+                        <p class="event-description">A day filled with vibrant colors, beautiful henna designs, and joyous celebrations. The beginning of wedding festivities where hands are adorned with intricate mehndi patterns symbolizing love and prosperity.</p>
+                    </div>
+                </div>
+                
+                <!-- Barat Event -->
+                <div class="event-card">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YmFyYXR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=80" alt="Barat Ceremony" class="event-img">
+                    <div class="event-content">
+                        <h3 class="event-title">Barat Day</h3>
+                        <div class="event-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span id="barat-date">November 30, 2025</span>
+                        </div>
+                        <p class="event-description">The grand wedding procession where the groom arrives with family and friends. A moment of union where two souls and families come together in a celebration of love, commitment, and new beginnings.</p>
+                    </div>
+                </div>
+                
+                <!-- Walima Event -->
+                <div class="event-card">
+                    <img src="https://images.unsplash.com/photo-1564017198483-4b00c2b63c3d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8d2FsaW1hfGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=80" alt="Walima Reception" class="event-img">
+                    <div class="event-content">
+                        <h3 class="event-title">Walima Day</h3>
+                        <div class="event-date">
+                            <i class="far fa-calendar-alt"></i>
+                            <span id="walima-date">December 1, 2025</span>
+                        </div>
+                        <p class="event-description">The wedding reception where family and friends gather to celebrate the newly married couple. A feast of joy, blessings, and wishes for a lifetime of happiness together.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="floral-divider">❀ ❀ ❀</div>
+        
+        <!-- Wishes Section -->
+        <section class="wishes-section">
+            <div class="wishes-content">
+                <h2 class="wishes-title">Heartfelt Wishes</h2>
+                <p class="wishes-text">As you embark on this beautiful journey together, may your love grow stronger with each passing day. The celebrations of Mehndi, Barat, and Walima are just the beginning of a lifetime of shared moments and cherished memories.</p>
+                
+                <p class="wishes-text">May the intricate patterns of your Mehndi symbolize the beautiful complexity of your relationship. May the joyous procession of the Barat mark the beginning of a union filled with laughter and companionship. And may the feast of Walima nourish not just your bodies but also your souls with love and understanding.</p>
+                
+                <p class="wishes-text"><span class="highlight">To the beautiful couple</span>, may your marriage be a garden where love blooms endlessly. May you find in each other the comfort of home, the strength of partnership, and the joy of true friendship. As you build your life together, may every challenge make your bond stronger and every celebration make your hearts fuller.</p>
+                
+                <p class="wishes-text">Wishing you a lifetime of happiness, understanding, and unconditional love. May your days be filled with laughter and your years with cherished memories.</p>
+            </div>
+        </section>
+        
+        <!-- Photo Gallery -->
+        <section class="gallery-section">
+            <h2 class="section-title">Beautiful Memories</h2>
+            
+            <div class="gallery">
+                <!-- Mehndi Photos -->
+                <div class="gallery-item">
+                    <img src="images/Friends.jpeg" alt="Mehndi Celebration" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-event">Mehndi Celebration</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="images/Friends 2.jpeg" alt="Henna Design" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-event">Beautiful Henna</div>
+                    </div>
+                </div>
+                
+                <!-- Barat Photos -->
+                <div class="gallery-item">
+                    <img src="images/Wedding day.jpeg" alt="Barat Procession" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-event">Barat Procession</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="images/Barat.jpeg" alt="Wedding Ceremony" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-event">Wedding Ceremony</div>
+                    </div>
+                </div>
+                
+                <!-- Walima Photos -->
+                <div class="gallery-item">
+                    <img src="images/Walima.jpeg" alt="Walima Feast" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-event">Walima Feast</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="images/Walima 2.jpeg" alt="Newly Married Couple" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-event">The Happy Couple</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="floral-divider">✿ ✿ ✿</div>
+            <div class="signature" id="signature">With Love, Your Friend</div>
+            <p class="footer-text">May the love you share today grow stronger as you grow old together. Wishing you both a marriage filled with endless love, laughter, and happiness.</p>
+            <div class="decorative-border" style="margin: 30px auto;"></div>
+        </footer>
+    </div>
+
+    <script>
+        // Create falling hearts
+        function createFallingHearts() {
+            const heartsContainer = document.getElementById('hearts-bg');
+            const heartCount = 50;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                
+                // Random size
+                const size = Math.random() * 25 + 15;
+                heart.style.fontSize = `${size}px`;
+                
+                // Random position
+                heart.style.left = `${Math.random() * 100}%`;
+                
+                // Random animation duration
+                const duration = Math.random() * 10 + 10;
+                heart.style.animationDuration = `${duration}s`;
+                
+                // Random animation delay
+                const delay = Math.random() * 5;
+                heart.style.animationDelay = `${delay}s`;
+                
+                // Random opacity
+                const opacity = Math.random() * 0.7 + 0.3;
+                heart.style.opacity = opacity;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Set couple names (customize these)
+        function setCoupleNames() {
+            const groom = "Mian Usama "; // Change to groom's name
+            //const bride = ""; // Change to bride's name
+            
+            document.getElementById('groom-name').textContent = groom;
+           // document.getElementById('bride-name').textContent = bride;
+        }
+        
+        // Set wedding event dates (customize these)
+        function setEventDates() {
+            document.getElementById('mehndi-date').textContent = "November 29, 2025";
+            document.getElementById('barat-date').textContent = "November 30, 2025";
+            document.getElementById('walima-date').textContent = "December 1, 2025";
+        }
+        
+        // Set signature (customize this)
+        function setSignature() {
+            const yourName = "Your Friend"; // Change to your name
+            document.getElementById('signature').textContent = `With Love, ${yourName}`;
+        }
+        
+        // Add click effect
+        function addClickEffect() {
+            document.addEventListener('click', function(e) {
+                const x = e.clientX;
+                const y = e.clientY;
+                
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                heart.style.position = 'fixed';
+                heart.style.left = `${x - 15}px`;
+                heart.style.top = `${y - 15}px`;
+                heart.style.fontSize = '30px';
+                heart.style.color = '#ffb6c1';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '1000';
+                heart.style.opacity = '0.9';
+                heart.style.animation = 'fall 3s linear forwards';
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            });
+        }
+        
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createFallingHearts();
+            setCoupleNames();
+            setEventDates();
+            setSignature();
+            addClickEffect();
+            
+            // Add scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for scroll animations
+            const animatedElements = document.querySelectorAll('.events-section, .wishes-section, .gallery-section');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
